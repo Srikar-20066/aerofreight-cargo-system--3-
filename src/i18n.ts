@@ -1,0 +1,567 @@
+import i18n from 'i18next';
+import { initReactI18next } from 'react-i18next';
+
+const resources = {
+  en: {
+    translation: {
+      nav: {
+        dashboard: "Dashboard",
+        booking: "Booking",
+        tracking: "Tracking",
+        staff: "Staff Portal",
+        calculator: "Calculator"
+      },
+      dashboard: {
+        total_shipments: "TOTAL SHIPMENTS",
+        revenue_today: "REVENUE TODAY",
+        on_time_rate: "ON-TIME RATE",
+        active_exceptions: "ACTIVE EXCEPTIONS",
+        active_shipments: "ACTIVE SHIPMENTS",
+        live_exceptions: "LIVE EXCEPTIONS",
+        revenue_performance: "7-DAY REVENUE PERFORMANCE",
+        view_all: "VIEW ALL",
+        reset: "RESET",
+        status: "STATUS",
+        origin: "ORIGIN",
+        destination: "DESTINATION",
+        awb_number: "AWB NUMBER",
+        sender: "SENDER",
+        receiver: "RECEIVER",
+        route: "ROUTE",
+        revenue: "REVENUE",
+        no_shipments: "No shipments found matching the selected filters."
+      },
+      booking: {
+        title: "BOOK A SHIPMENT",
+        step1: "SENDER & RECEIVER",
+        step2: "CARGO DETAILS",
+        step3: "ROUTE & SCHEDULE",
+        sender_details: "SENDER DETAILS",
+        receiver_details: "RECEIVER DETAILS",
+        full_name: "FULL NAME*",
+        phone_number: "PHONE NUMBER*",
+        email: "EMAIL*",
+        city: "CITY*",
+        weight: "WEIGHT (KG)*",
+        length: "LENGTH (CM)*",
+        width: "WIDTH (CM)*",
+        height: "HEIGHT (CM)*",
+        cargo_type: "CARGO TYPE*",
+        pieces: "PIECES*",
+        volumetric_weight: "Volumetric Weight",
+        select_route: "SELECT ROUTE*",
+        pickup_date: "PICKUP DATE*",
+        standard: "STANDARD",
+        express: "EXPRESS",
+        base_price: "Base Price",
+        gst: "GST (18%)",
+        total_payable: "TOTAL PAYABLE",
+        back: "BACK",
+        next: "NEXT STEP",
+        confirm: "CONFIRM & BOOK",
+        special_handling: "SPECIAL HANDLING"
+      },
+      tracking: {
+        placeholder: "Enter AWB Number — e.g. AWB182736450",
+        track_now: "TRACK NOW",
+        tracking: "TRACKING...",
+        status: "STATUS",
+        estimated_delivery: "ESTIMATED DELIVERY",
+        progress: "Progress",
+        get_updates: "GET UPDATES",
+        subscribe: "SUBSCRIBE",
+        view_details: "VIEW FULL DETAILS",
+        checkpoint_log: "CHECKPOINT LOG"
+      },
+      staff: {
+        title: "STAFF PORTAL",
+        warehouse_access: "Warehouse Access Only",
+        employee_id: "EMPLOYEE ID",
+        password: "PASSWORD",
+        login: "LOGIN",
+        authenticating: "AUTHENTICATING...",
+        logout: "LOGOUT",
+        lookup_placeholder: "Scan or type AWB number...",
+        lookup: "LOOK UP",
+        shipment_info: "SHIPMENT INFO",
+        current_status: "CURRENT STATUS",
+        update_checkpoint: "UPDATE CHECKPOINT",
+        select_next_stage: "SELECT NEXT STAGE",
+        scan_notes: "SCAN NOTES / REMARKS",
+        scan_update: "SCAN & UPDATE CHECKPOINT",
+        download_manifest: "DOWNLOAD MANIFEST"
+      },
+      calculator: {
+        title: "DYNAMIC QUOTE CALCULATOR",
+        weight: "WEIGHT (KG)",
+        route: "ROUTE",
+        length: "LENGTH (CM)",
+        width: "WIDTH (CM)",
+        height: "HEIGHT (CM)",
+        express_delivery: "EXPRESS DELIVERY",
+        express_desc: "40% surcharge for 24-hour priority handling",
+        estimated_quote: "ESTIMATED QUOTE",
+        chargeable_weight: "Chargeable Weight",
+        base_rate: "Base Rate",
+        express_surcharge: "Express Surcharge",
+        total_estimate: "TOTAL ESTIMATE",
+        book_now: "BOOK THIS SHIPMENT",
+        dimensions: "DIMENSIONS"
+      },
+      admin: {
+        title: "SHIPMENT MANAGEMENT",
+        total_revenue: "Total Revenue",
+        active_shipments: "Active Shipments",
+        system_health: "System Health",
+        status: "STATUS",
+        sender: "SENDER",
+        receiver: "RECEIVER",
+        sender_city: "SENDER CITY",
+        receiver_city: "RECEIVER CITY",
+        clear_filters: "CLEAR FILTERS",
+        archive_selected: "ARCHIVE SELECTED",
+        export_selected: "EXPORT SELECTED",
+        cancel: "CANCEL",
+        actions: "ACTIONS",
+        no_shipments: "No shipments found matching the selected filters.",
+        new_booking: "NEW BOOKING",
+        export_data: "Export Data",
+        update_status: "Update Status"
+      },
+      reports: {
+        title: "ANALYTICS & REPORTS",
+        volume_trend: "VOLUME BY ROUTE",
+        revenue_distribution: "CARGO TYPE DISTRIBUTION",
+        performance_metrics: "OPERATIONAL EFFICIENCY",
+        download_report: "DOWNLOAD REPORT"
+      },
+      settings: {
+        title: "SYSTEM SETTINGS",
+        profile: "GENERAL CONFIGURATION",
+        notifications: "Notifications",
+        security: "Security",
+        language: "Language & Region",
+        save_changes: "SAVE CHANGES"
+      },
+      help: {
+        title: "HELP & SUPPORT",
+        faq: "FREQUENTLY ASKED QUESTIONS",
+        contact: "CONTACT SUPPORT",
+        documentation: "System Documentation",
+        live_chat: "Start Live Chat"
+      },
+      confirmation: {
+        title: "BOOKING CONFIRMED",
+        success_msg: "Your shipment has been successfully booked.",
+        awb_label: "AIR WAYBILL NUMBER",
+        track_msg: "You can use this number to track your shipment in real-time.",
+        print_label: "DOWNLOAD PDF",
+        go_track: "TRACK SHIPMENT",
+        back_home: "Back to Dashboard",
+        summary: "SHIPMENT SUMMARY"
+      },
+      pricing: {
+        title: "ROUTE & PRICING MANAGEMENT",
+        add_route: "ADD ROUTE",
+        route_id: "ROUTE ID",
+        origin_dest: "ORIGIN → DEST",
+        distance: "DISTANCE",
+        base_rate: "BASE RATE"
+      },
+      footer: {
+        privacy: "Privacy Policy",
+        terms: "Terms of Service",
+        api: "API Documentation",
+        support: "Support"
+      },
+      common: {
+        search: "Search...",
+        all: "All",
+        cancel: "Cancel",
+        close: "CLOSE",
+        save: "Save",
+        delete: "Delete",
+        edit: "Edit"
+      }
+    }
+  },
+  hi: {
+    translation: {
+      nav: {
+        dashboard: "डैशबोर्ड",
+        booking: "बुकिंग",
+        tracking: "ट्रैकिंग",
+        staff: "स्टाफ पोर्टल",
+        calculator: "कैलकुलेटर"
+      },
+      dashboard: {
+        total_shipments: "कुल शिपमेंट",
+        revenue_today: "आज का राजस्व",
+        on_time_rate: "समय पर दर",
+        active_exceptions: "सक्रिय अपवाद",
+        active_shipments: "सक्रिय शिपमेंट",
+        live_exceptions: "लाइव अपवाद",
+        revenue_performance: "7-दिवसीय राजस्व प्रदर्शन",
+        view_all: "सभी देखें",
+        reset: "रीसेट",
+        status: "स्थिति",
+        origin: "उत्पत्ति",
+        destination: "गंतव्य",
+        awb_number: "AWB नंबर",
+        sender: "प्रेषक",
+        receiver: "प्राप्तकर्ता",
+        route: "मार्ग",
+        revenue: "राजस्व",
+        no_shipments: "चयनित फिल्टर से मेल खाने वाला कोई शिपमेंट नहीं मिला।"
+      },
+      booking: {
+        title: "शिपमेंट बुक करें",
+        step1: "प्रेषक और प्राप्तकर्ता",
+        step2: "कार्गो विवरण",
+        step3: "मार्ग और समय",
+        sender_details: "प्रेषक विवरण",
+        receiver_details: "प्राप्तकर्ता विवरण",
+        full_name: "पूरा नाम*",
+        phone_number: "फ़ोन नंबर*",
+        email: "ईमेल*",
+        city: "शहर*",
+        weight: "वजन (KG)*",
+        length: "लंबाई (CM)*",
+        width: "चौड़ाई (CM)*",
+        height: "ऊंचाई (CM)*",
+        cargo_type: "कार्गो प्रकार*",
+        pieces: "टुकड़े*",
+        volumetric_weight: "वॉल्यूमेट्रिक वजन",
+        select_route: "मार्ग चुनें*",
+        pickup_date: "पिकअप तिथि*",
+        standard: "मानक",
+        express: "एक्सप्रेस",
+        base_price: "मूल मूल्य",
+        gst: "GST (18%)",
+        total_payable: "कुल देय",
+        back: "पीछे",
+        next: "अगला कदम",
+        confirm: "पुष्टि करें और बुक करें",
+        special_handling: "विशेष हैंडलिंग"
+      },
+      tracking: {
+        placeholder: "AWB नंबर दर्ज करें — जैसे AWB182736450",
+        track_now: "अभी ट्रैक करें",
+        tracking: "ट्रैकिंग...",
+        status: "स्थिति",
+        estimated_delivery: "अनुमानित वितरण",
+        progress: "प्रगति",
+        get_updates: "अपडेट प्राप्त करें",
+        subscribe: "सदस्यता लें",
+        view_details: "पूरा विवरण देखें",
+        checkpoint_log: "चेकपॉइंट लॉग"
+      },
+      staff: {
+        title: "स्टाफ पोर्टल",
+        warehouse_access: "केवल वेयरहाउस एक्सेस",
+        employee_id: "कर्मचारी आईडी",
+        password: "पासवर्ड",
+        login: "लॉगिन",
+        authenticating: "प्रमाणित किया जा रहा है...",
+        logout: "लॉगआउट",
+        lookup_placeholder: "AWB नंबर स्कैन करें या टाइप करें...",
+        lookup: "खोजें",
+        shipment_info: "शिपमेंट जानकारी",
+        current_status: "वर्तमान स्थिति",
+        update_checkpoint: "चेकपॉइंट अपडेट करें",
+        select_next_stage: "अगला चरण चुनें",
+        scan_notes: "स्कैन नोट्स / टिप्पणियां",
+        scan_update: "स्कैन और चेकपॉइंट अपडेट करें",
+        download_manifest: "मैनिफेस्ट डाउनलोड करें"
+      },
+      calculator: {
+        title: "डायनेमिक कोट कैलकुलेटर",
+        weight: "वजन (KG)",
+        route: "मार्ग",
+        length: "लंबाई (CM)",
+        width: "चौड़ाई (CM)",
+        height: "ऊंचाई (CM)",
+        express_delivery: "एक्सप्रेस डिलीवरी",
+        express_desc: "24 घंटे की प्राथमिकता हैंडलिंग के लिए 40% अधिभार",
+        estimated_quote: "अनुमानित कोट",
+        chargeable_weight: "प्रभार्य वजन",
+        base_rate: "आधार दर",
+        express_surcharge: "एक्सप्रेस अधिभार",
+        total_estimate: "कुल अनुमान",
+        book_now: "यह शिपमेंट बुक करें",
+        dimensions: "आयाम"
+      },
+      admin: {
+        title: "शिपमेंट प्रबंधन",
+        total_revenue: "कुल राजस्व",
+        active_shipments: "सक्रिय शिपमेंट",
+        system_health: "सिस्टम स्वास्थ्य",
+        status: "स्थिति",
+        sender: "प्रेषक",
+        receiver: "प्राप्तकर्ता",
+        sender_city: "प्रेषक शहर",
+        receiver_city: "प्राप्तकर्ता शहर",
+        clear_filters: "फ़िल्टर साफ़ करें",
+        archive_selected: "चयनित को आर्काइव करें",
+        export_selected: "चयनित को निर्यात करें",
+        cancel: "रद्द करें",
+        actions: "कार्य",
+        no_shipments: "चयनित फ़िल्टर से मेल खाने वाला कोई शिपमेंट नहीं मिला।",
+        new_booking: "नई बुकिंग",
+        export_data: "डेटा निर्यात करें",
+        update_status: "स्थिति अपडेट करें"
+      },
+      reports: {
+        title: "एनालिटिक्स और रिपोर्ट",
+        volume_trend: "मार्ग के अनुसार वॉल्यूम",
+        revenue_distribution: "कार्गो प्रकार वितरण",
+        performance_metrics: "परिचालन दक्षता",
+        download_report: "रिपोर्ट डाउनलोड करें"
+      },
+      settings: {
+        title: "सिस्टम सेटिंग्स",
+        profile: "सामान्य कॉन्फ़िगरेशन",
+        notifications: "सूचनाएं",
+        security: "सुरक्षा",
+        language: "भाषा और क्षेत्र",
+        save_changes: "परिवर्तन सहेजें"
+      },
+      help: {
+        title: "सहायता और सहायता",
+        faq: "अक्सर पूछे जाने वाले प्रश्न",
+        contact: "सहायता से संपर्क करें",
+        documentation: "सिस्टम दस्तावेज़ीकरण",
+        live_chat: "लाइव चैट शुरू करें"
+      },
+      confirmation: {
+        title: "बुकिंग की पुष्टि हो गई",
+        success_msg: "आपका शिपमेंट सफलतापूर्वक बुक हो गया है।",
+        awb_label: "एयर वेयबिल नंबर",
+        track_msg: "आप वास्तविक समय में अपने शिपमेंट को ट्रैक करने के लिए इस नंबर का उपयोग कर सकते हैं।",
+        print_label: "PDF डाउनलोड करें",
+        go_track: "शिपमेंट ट्रैक करें",
+        back_home: "डैशबोर्ड पर वापस जाएं",
+        summary: "शिपमेंट सारांश"
+      },
+      pricing: {
+        title: "मार्ग और मूल्य निर्धारण प्रबंधन",
+        add_route: "मार्ग जोड़ें",
+        route_id: "मार्ग आईडी",
+        origin_dest: "उत्पत्ति → गंतव्य",
+        distance: "दूरी",
+        base_rate: "आधार दर"
+      },
+      footer: {
+        privacy: "गोपनीयता नीति",
+        terms: "सेवा की शर्तें",
+        api: "API दस्तावेज़ीकरण",
+        support: "सहायता"
+      },
+      common: {
+        search: "खोजें...",
+        all: "सभी",
+        cancel: "रद्द करें",
+        close: "बंद करें",
+        save: "सहेजें",
+        delete: "हटाएं",
+        edit: "संपादित करें"
+      }
+    }
+  },
+  te: {
+    translation: {
+      nav: {
+        dashboard: "డ్యాష్‌బోర్డ్",
+        booking: "బుకింగ్",
+        tracking: "ట్రాకింగ్",
+        staff: "స్టాఫ్ పోర్టల్",
+        calculator: "క్యాలిక్యులేటర్"
+      },
+      dashboard: {
+        total_shipments: "మొత్తం షిప్‌మెంట్‌లు",
+        revenue_today: "ఈరోజు ఆదాయం",
+        on_time_rate: "సమయపాలన రేటు",
+        active_exceptions: "యాక్టివ్ మినహాయింపులు",
+        active_shipments: "యాక్టివ్ షిప్‌మెంట్‌లు",
+        live_exceptions: "లైవ్ మినహాయింపులు",
+        revenue_performance: "7-రోజుల ఆదాయ పనితీరు",
+        view_all: "అన్నీ చూడండి",
+        reset: "రీసెట్",
+        status: "స్థితి",
+        origin: "ప్రారంభం",
+        destination: "గమ్యం",
+        awb_number: "AWB సంఖ్య",
+        sender: "పంపినవారు",
+        receiver: "స్వీకర్త",
+        route: "మార్గం",
+        revenue: "ఆదాయం",
+        no_shipments: "ఎంచుకున్న ఫిల్టర్‌లకు సరిపోయే షిప్‌మెంట్‌లు ఏవీ కనుగొనబడలేదు।"
+      },
+      booking: {
+        title: "షిప్‌మెంట్‌ను బుక్ చేయండి",
+        step1: "పంపేవారు & స్వీకరించేవారు",
+        step2: "కార్గో వివరాలు",
+        step3: "మార్గం & షెడ్యూల్",
+        sender_details: "పంపేవారి వివరాలు",
+        receiver_details: "స్వీకరించేవారి వివరాలు",
+        full_name: "పూర్తి పేరు*",
+        phone_number: "ఫోన్ నంబర్*",
+        email: "ఈమెయిల్*",
+        city: "నగరం*",
+        weight: "బరువు (KG)*",
+        length: "పొడవు (CM)*",
+        width: "వెడల్పు (CM)*",
+        height: "ఎత్తు (CM)*",
+        cargo_type: "కార్గో రకం*",
+        pieces: "ముక్కలు*",
+        volumetric_weight: "వాల్యూమెట్రిక్ బరువు",
+        select_route: "మార్గాన్ని ఎంచుకోండి*",
+        pickup_date: "పికప్ తేదీ*",
+        standard: "సాధారణం",
+        express: "ఎక్స్‌ప్రెస్",
+        base_price: "ప్రాథమిక ధర",
+        gst: "GST (18%)",
+        total_payable: "మొత్తం చెల్లించవలసినది",
+        back: "వెనుకకు",
+        next: "తదుపరి దశ",
+        confirm: "ధృవీకరించండి & బుక్ చేయండి",
+        special_handling: "ప్రత్యేక నిర్వహణ"
+      },
+      tracking: {
+        placeholder: "AWB సంఖ్యను నమోదు చేయండి — ఉదా. AWB182736450",
+        track_now: "ఇప్పుడే ట్రాక్ చేయండి",
+        tracking: "ట్రాక్ చేస్తోంది...",
+        status: "స్థితి",
+        estimated_delivery: "అంచనా వేసిన డెలివరీ",
+        progress: "పురోగతి",
+        get_updates: "అప్‌డేట్‌లను పొందండి",
+        subscribe: "సబ్‌స్క్రైబ్ చేయండి",
+        view_details: "పూర్తి వివరాలను చూడండి",
+        checkpoint_log: "చెక్ పాయింట్ లాగ్"
+      },
+      staff: {
+        title: "స్టాఫ్ పోర్టల్",
+        warehouse_access: "వేర్‌హౌస్ యాక్సెస్ మాత్రమే",
+        employee_id: "ఉద్యోగి ID",
+        password: "పాస్‌వర్డ్",
+        login: "లాగిన్",
+        authenticating: "ధృవీకరిస్తోంది...",
+        logout: "లాగ్ అవుట్",
+        lookup_placeholder: "AWB సంఖ్యను స్కాన్ చేయండి లేదా టైప్ చేయండి...",
+        lookup: "వెతకండి",
+        shipment_info: "షిప్‌మెంట్ సమాచారం",
+        current_status: "ప్రస్తుత స్థితి",
+        update_checkpoint: "చెక్ పాయింట్ అప్‌డేట్ చేయండి",
+        select_next_stage: "తదుపరి దశను ఎంచుకోండి",
+        scan_notes: "స్కాన్ గమనికలు / వ్యాఖ్యలు",
+        scan_update: "స్కాన్ & చెక్ పాయింట్ అప్‌డేట్ చేయండి",
+        download_manifest: "మేనిఫెస్ట్‌ను డౌన్‌లోడ్ చేయండి"
+      },
+      calculator: {
+        title: "డైనమిక్ కోట్ క్యాలిక్యులేటర్",
+        weight: "బరువు (KG)",
+        route: "మార్గం",
+        length: "పొడవు (CM)",
+        width: "వెడల్పు (CM)",
+        height: "ఎత్తు (CM)",
+        express_delivery: "ఎక్స్‌ప్రెస్ డెలివరీ",
+        express_desc: "24 గంటల ప్రాధాన్యత నిర్వహణ కోసం 40% అదనపు రుసుము",
+        estimated_quote: "అంచనా వేసిన కోట్",
+        chargeable_weight: "ఛార్జ్ చేయదగిన బరువు",
+        base_rate: "బేస్ రేటు",
+        express_surcharge: "ఎక్స్‌ప్రెస్ అదనపు రుసుము",
+        total_estimate: "మొత్తం అంచనా",
+        book_now: "ఈ షిప్‌మెంట్‌ను బుక్ చేయండి",
+        dimensions: "కొలతలు"
+      },
+      admin: {
+        title: "షిప్‌మెంట్ నిర్వహణ",
+        total_revenue: "మొత్తం రాబడి",
+        active_shipments: "యాక్టివ్ షిప్‌మెంట్‌లు",
+        system_health: "సిస్టమ్ ఆరోగ్యం",
+        status: "స్థితి",
+        sender: "పంపినవారు",
+        receiver: "స్వీకర్త",
+        sender_city: "పంపిన నగరం",
+        receiver_city: "స్వీకరించే నగరం",
+        clear_filters: "ఫిల్టర్లను క్లియర్ చేయండి",
+        archive_selected: "ఎంచుకున్న వాటిని ఆర్కైవ్ చేయండి",
+        export_selected: "ఎంచుకున్న వాటిని ఎగుమతి చేయండి",
+        cancel: "రద్దు చేయండి",
+        actions: "చర్యలు",
+        no_shipments: "ఎంచుకున్న ఫిల్టర్‌లకు సరిపోయే షిప్‌మెంట్‌లు ఏవీ కనుగొనబడలేదు.",
+        new_booking: "కొత్త బుకింగ్",
+        export_data: "డేటాను ఎగుమతి చేయండి",
+        update_status: "స్థితిని అప్‌డేట్ చేయండి"
+      },
+      reports: {
+        title: "అనలిటిక్స్ & రిపోర్ట్స్",
+        volume_trend: "మార్గం వారీగా వాల్యూమ్",
+        revenue_distribution: "కార్గో రకం పంపిణీ",
+        performance_metrics: "కార్యాచరణ సామర్థ్యం",
+        download_report: "నివేదికను డౌన్‌లోడ్ చేయండి"
+      },
+      settings: {
+        title: "సిస్టమ్ సెట్టింగ్‌లు",
+        profile: "సాధారణ కాన్ఫిగరేషన్",
+        notifications: "నోటిఫికేషన్‌లు",
+        security: "భద్రత",
+        language: "భాష & ప్రాంతం",
+        save_changes: "మార్పులను సేవ్ చేయండి"
+      },
+      help: {
+        title: "సహాయం & మద్దతు",
+        faq: "తరచుగా అడిగే ప్రశ్నలు",
+        contact: "మద్దతును సంప్రదించండి",
+        documentation: "సిస్టమ్ డాక్యుమెంటేషన్",
+        live_chat: "లైవ్ చాట్ ప్రారంభించండి"
+      },
+      confirmation: {
+        title: "బుకింగ్ ధృవీకరించబడింది",
+        success_msg: "మీ షిప్‌మెంట్ విజయవంతంగా బుక్ చేయబడింది.",
+        awb_label: "ఎయిర్ వేబిల్ సంఖ్య",
+        track_msg: "మీ షిప్‌మెంట్‌ను నిజ సమయంలో ట్రాక్ చేయడానికి మీరు ఈ సంఖ్యను ఉపయోగించవచ్చు.",
+        print_label: "PDF డౌన్‌లోడ్ చేయండి",
+        go_track: "షిప్‌మెంట్‌ను ట్రాక్ చేయండి",
+        back_home: "డ్యాష్‌బోర్డ్‌కు తిరిగి వెళ్లండి",
+        summary: "షిప్‌మెంట్ సారాంశం"
+      },
+      pricing: {
+        title: "మార్గం & ధరల నిర్వహణ",
+        add_route: "మార్గాన్ని జోడించండి",
+        route_id: "మార్గం ID",
+        origin_dest: "ప్రారంభం → గమ్యం",
+        distance: "దూరం",
+        base_rate: "బేస్ రేటు"
+      },
+      footer: {
+        privacy: "గోపనీయత విధానం",
+        terms: "సేవా నిబంధనలు",
+        api: "API డాక్యుమెంటేషన్",
+        support: "మద్దతు"
+      },
+      common: {
+        search: "వెతకండి...",
+        all: "అన్నీ",
+        cancel: "రద్దు చేయండి",
+        close: "మూసివేయండి",
+        save: "సేవ్ చేయండి",
+        delete: "తొలగించండి",
+        edit: "సవరించండి"
+      }
+    }
+  }
+};
+
+i18n
+  .use(initReactI18next)
+  .init({
+    resources,
+    lng: 'en',
+    fallbackLng: 'en',
+    interpolation: {
+      escapeValue: false
+    }
+  });
+
+export default i18n;
